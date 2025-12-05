@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Dual Mode Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- Header with Mode Toggle -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title" id="appTitle">TaskFlow</h1>
+                <div class="mode-toggle-container">
+                    <button class="mode-toggle" id="modeToggle" aria-label="Toggle between Zen and Power mode">
+                        <span class="mode-label" id="modeLabel">Zen</span>
+                        <span class="toggle-switch"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Gamification Stats (Hidden in Zen Mode) -->
+        <div class="gamification-stats" id="gamificationStats">
+            <div class="stat-item">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-value" id="pointsValue">0</span>
+                <span class="stat-label">Points</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🔥</span>
+                <span class="stat-value" id="streakValue">0</span>
+                <span class="stat-label">Day Streak</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🏆</span>
+                <span class="stat-value" id="levelValue">1</span>
+                <span class="stat-label">Level</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">✅</span>
+                <span class="stat-value" id="completedValue">0</span>
+                <span class="stat-label">Completed</span>
+            </div>
+        </div>
+
+        <!-- Achievement Badge (Power Mode Only) -->
+        <div class="achievement-badge" id="achievementBadge">
+            <span class="achievement-icon">🎉</span>
+            <span class="achievement-text" id="achievementText"></span>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Task Input Section -->
+            <section class="task-input-section">
+                <form class="task-form" id="taskForm">
+                    <input 
+                        type="text" 
+                        class="task-input" 
+                        id="taskInput" 
+                        placeholder="Add a new task..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="add-button" id="addButton">
+                        <span class="button-text">Add</span>
+                        <span class="button-icon">+</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Filter Buttons (Power Mode Only) -->
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <!-- Task List -->
+            <section class="task-list-section">
+                <ul class="task-list" id="taskList">
+                    <!-- Tasks will be dynamically added here -->
+                </ul>
+                <div class="empty-state" id="emptyState">
+                    <span class="empty-icon">📝</span>
+                    <p class="empty-text">No tasks yet. Add one to get started!</p>
+                </div>
+            </section>
+
+            <!-- Task Actions (Power Mode Only) -->
+            <div class="bulk-actions" id="bulkActions">
+                <button class="action-btn" id="clearCompleted">Clear Completed</button>
+                <button class="action-btn" id="clearAll">Clear All</button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">TaskFlow - Balance simplicity with engagement</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

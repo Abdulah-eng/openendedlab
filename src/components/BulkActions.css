@@ -1,0 +1,50 @@
+.bulk-actions {
+  display: none;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.power-mode .bulk-actions {
+  display: flex;
+  opacity: 1;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.action-btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--power-border);
+  background: rgba(22, 33, 62, 0.4);
+  color: var(--power-text-primary);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+}
+
+.action-btn:hover {
+  border-color: var(--power-accent);
+  background: rgba(233, 69, 96, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px var(--power-shadow);
+}
+
+@media (max-width: 768px) {
+  .bulk-actions {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+}

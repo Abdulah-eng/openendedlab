@@ -1,0 +1,44 @@
+.filter-buttons {
+  display: none;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.power-mode .filter-buttons {
+  display: flex;
+  opacity: 1;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.filter-btn {
+  padding: 0.5rem 1.5rem;
+  border: 2px solid var(--power-border);
+  background: rgba(22, 33, 62, 0.4);
+  color: var(--power-text-primary);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+}
+
+.filter-btn:hover {
+  border-color: var(--power-accent);
+  background: rgba(233, 69, 96, 0.2);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--power-gradient-start), var(--power-gradient-end));
+  border-color: var(--power-accent);
+  box-shadow: 0 4px 15px var(--power-shadow);
+}

@@ -1,0 +1,49 @@
+.achievement-badge {
+  position: fixed;
+  top: 100px;
+  right: -300px;
+  background: linear-gradient(135deg, var(--power-gradient-start), var(--power-gradient-end));
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--power-shadow);
+  z-index: 1000;
+  transition: right 0.5s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.achievement-badge.show {
+  right: 20px;
+  animation: slideInRight 0.5s ease, bounce 0.5s ease 0.5s;
+}
+
+@keyframes slideInRight {
+  from { right: -300px; }
+  to { right: 20px; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-10px); }
+}
+
+.achievement-icon {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .achievement-badge {
+    right: -100%;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+
+  .achievement-badge.show {
+    right: 1rem;
+    left: 1rem;
+  }
+}

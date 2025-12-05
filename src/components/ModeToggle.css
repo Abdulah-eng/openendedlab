@@ -1,0 +1,63 @@
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.mode-toggle.zen-mode {
+  color: var(--zen-text-primary);
+  border: 1px solid var(--zen-border);
+}
+
+.mode-toggle.zen-mode:hover {
+  background: var(--zen-bg-secondary);
+}
+
+.mode-toggle.power-mode {
+  color: var(--power-text-primary);
+  border: 2px solid var(--power-accent);
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.mode-toggle.power-mode:hover {
+  background: rgba(233, 69, 96, 0.2);
+  box-shadow: 0 0 15px var(--power-shadow);
+}
+
+.toggle-switch {
+  width: 50px;
+  height: 26px;
+  background: #ccc;
+  border-radius: 13px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.mode-toggle.power-mode .toggle-switch {
+  background: var(--power-accent);
+  box-shadow: 0 0 10px var(--power-shadow);
+}
+
+.toggle-slider {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.mode-toggle.power-mode .toggle-slider {
+  left: 27px;
+}

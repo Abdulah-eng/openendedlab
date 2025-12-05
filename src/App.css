@@ -1,0 +1,222 @@
+/* ============================================
+   CSS Variables for Theme Switching
+   ============================================ */
+:root {
+  /* Zen Mode (Minimalist) - Light Theme */
+  --zen-bg-primary: #ffffff;
+  --zen-bg-secondary: #f8f9fa;
+  --zen-text-primary: #2c3e50;
+  --zen-text-secondary: #7f8c8d;
+  --zen-border: #e0e0e0;
+  --zen-accent: #3498db;
+  --zen-accent-hover: #2980b9;
+  --zen-shadow: rgba(0, 0, 0, 0.05);
+  
+  /* Power Mode (Engaging) - Dark Vibrant Theme */
+  --power-bg-primary: #1a1a2e;
+  --power-bg-secondary: #16213e;
+  --power-text-primary: #ffffff;
+  --power-text-secondary: #b8b8b8;
+  --power-border: #0f3460;
+  --power-accent: #e94560;
+  --power-accent-hover: #ff6b81;
+  --power-gradient-start: #e94560;
+  --power-gradient-end: #ff6b81;
+  --power-shadow: rgba(233, 69, 96, 0.3);
+  --power-glow: rgba(233, 69, 96, 0.5);
+}
+
+/* ============================================
+   Base App Container
+   ============================================ */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.5s ease;
+}
+
+/* ============================================
+   Zen Mode Styles
+   ============================================ */
+.app-container.zen-mode {
+  background: var(--zen-bg-primary);
+  color: var(--zen-text-primary);
+}
+
+.app-container.zen-mode .header {
+  background: var(--zen-bg-primary);
+  border-bottom: 1px solid var(--zen-border);
+  box-shadow: 0 2px 4px var(--zen-shadow);
+}
+
+.app-container.zen-mode .app-title {
+  color: var(--zen-text-primary);
+  font-weight: 300;
+  letter-spacing: -0.5px;
+}
+
+.app-container.zen-mode .task-input {
+  background: var(--zen-bg-primary);
+  border: 1px solid var(--zen-border);
+  color: var(--zen-text-primary);
+}
+
+.app-container.zen-mode .task-input:focus {
+  border-color: var(--zen-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.app-container.zen-mode .add-button {
+  background: var(--zen-accent);
+  color: white;
+}
+
+.app-container.zen-mode .add-button:hover {
+  background: var(--zen-accent-hover);
+}
+
+.app-container.zen-mode .task-item {
+  background: var(--zen-bg-primary);
+  border-bottom: 1px solid var(--zen-border);
+}
+
+.app-container.zen-mode .task-item:hover {
+  background: var(--zen-bg-secondary);
+}
+
+.app-container.zen-mode .footer {
+  background: var(--zen-bg-secondary);
+  color: var(--zen-text-secondary);
+  border-top: 1px solid var(--zen-border);
+}
+
+/* ============================================
+   Power Mode Styles
+   ============================================ */
+.app-container.power-mode {
+  background: linear-gradient(135deg, var(--power-bg-primary) 0%, var(--power-bg-secondary) 100%);
+  color: var(--power-text-primary);
+  position: relative;
+}
+
+.app-container.power-mode::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(233, 69, 96, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 107, 129, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-container.power-mode .header {
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--power-accent);
+  box-shadow: 0 4px 20px var(--power-shadow);
+}
+
+.app-container.power-mode .app-title {
+  background: linear-gradient(135deg, var(--power-gradient-start), var(--power-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  text-shadow: 0 0 30px var(--power-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.app-container.power-mode .task-input {
+  background: rgba(22, 33, 62, 0.6);
+  border: 2px solid var(--power-border);
+  color: var(--power-text-primary);
+  backdrop-filter: blur(10px);
+}
+
+.app-container.power-mode .task-input:focus {
+  border-color: var(--power-accent);
+  outline: none;
+  box-shadow: 0 0 20px var(--power-shadow);
+  animation: glow 1.5s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px var(--power-shadow); }
+  50% { box-shadow: 0 0 30px var(--power-glow); }
+}
+
+.app-container.power-mode .add-button {
+  background: linear-gradient(135deg, var(--power-gradient-start), var(--power-gradient-end));
+  color: white;
+  box-shadow: 0 4px 15px var(--power-shadow);
+  transition: all 0.3s ease;
+}
+
+.app-container.power-mode .add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--power-glow);
+}
+
+.app-container.power-mode .add-button:active {
+  transform: translateY(0);
+}
+
+.app-container.power-mode .task-item {
+  background: rgba(22, 33, 62, 0.4);
+  border: 1px solid var(--power-border);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.app-container.power-mode .task-item:hover {
+  background: rgba(22, 33, 62, 0.6);
+  border-color: var(--power-accent);
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px var(--power-shadow);
+}
+
+.app-container.power-mode .footer {
+  background: rgba(26, 26, 46, 0.8);
+  color: var(--power-text-secondary);
+  border-top: 2px solid var(--power-accent);
+  backdrop-filter: blur(10px);
+}
+
+/* ============================================
+   Main Content
+   ============================================ */
+.main-content {
+  flex: 1;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 1rem 0.5rem;
+  }
+}
